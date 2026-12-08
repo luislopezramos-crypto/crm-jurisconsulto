@@ -158,6 +158,35 @@ button.link {
   font-size: 14px;
 }
 
+.actions { margin-bottom: 12px; }
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary:hover { background: #16304e; }
+.btn-primary:disabled { opacity: 0.5; cursor: default; }
+.form-panel { margin-bottom: 12px; }
+.form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.form-row label { font-size: 13px; color: var(--muted); }
+.form-row input, .form-row select {
+  display: block;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+}
+.form-actions { margin-top: 12px; display: flex; gap: 12px; align-items: center; }
+.msg-ok { color: var(--green); font-size: 14px; margin-top: 10px; }
+.msg-error { color: var(--red); font-size: 14px; margin-top: 10px; }
+
 .detail-box { margin-top: 16px; }
 .detail-box dl {
   display: grid;

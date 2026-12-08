@@ -1,5 +1,5 @@
-// CRM Jurisconsulto — panel v1 (solo lectura)
-// Si hay claves de Supabase en /api/config, lee las tablas reales.
+// CRM Jurisconsulto — panel v1.1 (lectura + agregar clientes)
+// Si hay claves de Supabase en /api/config, lee y escribe las tablas reales.
 // Si no, usa los datos de ejemplo de sample-data.js.
 
 const COSTO_GEMINI = 0.25; // USD estimado por consulta
@@ -237,6 +237,55 @@ function renderFicha(clienteId) {
   $('ficha-cliente').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// ---------- Agregar cliente ----------
+// La escritura pasa por el servidor (/api/clientes), porque la clave anon
+// del navegador solo puede leer (RLS). El servidor valida y guarda.
+async function agregarCliente() {
+  const msg = $('msg-cliente');
+  const telefono = ($('nuevo-telefono').value || '').trim();
+  const nombre = ($('nuevo-nombre').value || '').trim();
+  const plan = $('nuevo-plan').value;
+  const referidoPor = ($('nuevo-referido').value || '').trim();
+  msg.className = '';
+  msg.textContent = '';
+  if (!telefono) {
+    msg.className = 'msg-error';
+    msg.textContent = 'Escribe el teléfono del cliente.';
+    return;
+  }
+  const btn = $('btn-guardar-cliente');
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/clientes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ telefono, nombre, plan, referido_por: referidoPor }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      msg.className = 'msg-error';
+      msg.textContent = data.error || 'No se pudo guardar el cliente.';
+      btn.disabled = false;
+      return;
+    }
+    msg.className = 'msg-ok';
+    msg.textContent = 'Cliente guardado: ' + (data.nombre || data.telefono) +
+      ' (' + data.plan + ', ' + data.consultas_restantes + ' consultas).';
+    $('nuevo-telefono').value = '';
+    $('nuevo-nombre').value = '';
+    $('nuevo-referido').value = '';
+    await cargarDatos();
+    renderTablero();
+    renderClientes();
+    renderConsultas();
+    renderPagos();
+  } catch (e) {
+    msg.className = 'msg-error';
+    msg.textContent = 'No se pudo conectar con el servidor. Inténtalo de nuevo.';
+  }
+  btn.disabled = false;
+}
+
 // ---------- Consultas ----------
 function renderConsultas() {
   const tema = $('filtro-tema').value;
@@ -338,6 +387,18 @@ async function init() {
 
   ['buscar-cliente', 'filtro-plan'].forEach((id) =>
     $(id).addEventListener('input', renderClientes));
+
+  // Formulario de nuevo cliente
+  $('btn-agregar-cliente').addEventListener('click', () => {
+    const f = $('form-cliente');
+    f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    if (f.style.display === 'block') $('nuevo-telefono').focus();
+  });
+  $('btn-cancelar-cliente').addEventListener('click', () => {
+    $('form-cliente').style.display = 'none';
+    $('msg-cliente').textContent = '';
+  });
+  $('btn-guardar-cliente').addEventListener('click', agregarCliente);
   ['filtro-tema', 'filtro-entrega', 'filtro-origen', 'filtro-desde', 'filtro-hasta', 'buscar-consulta'].forEach((id) =>
     $(id).addEventListener('input', renderConsultas));
 }

@@ -11,7 +11,7 @@
   <header>
     <div>
       <h1>CRM <span>Jurisconsulto</span></h1>
-      <p class="subtitle">Clientes, consultas, pagos y referidos — versión 1 (solo lectura)</p>
+      <p class="subtitle">Clientes, consultas, pagos y referidos — versión 1.1</p>
     </div>
     <nav>
       <button data-view="tablero" class="active">Tablero</button>
@@ -44,6 +44,29 @@
 
     <section id="view-clientes" class="view">
       <h2>Clientes</h2>
+      <div class="actions">
+        <button class="btn-primary" id="btn-agregar-cliente">+ Agregar cliente</button>
+      </div>
+      <div class="panel form-panel" id="form-cliente" style="display:none">
+        <h3>Nuevo cliente</h3>
+        <div class="form-row">
+          <label>Teléfono (WhatsApp) *<br><input type="tel" id="nuevo-telefono" placeholder="+502 5555 1055"></label>
+          <label>Nombre<br><input type="text" id="nuevo-nombre" placeholder="Nombre del cliente"></label>
+          <label>Plan<br><select id="nuevo-plan">
+            <option value="gratis">Gratis (3 consultas)</option>
+            <option value="pack">Pack (20 consultas)</option>
+            <option value="mensual">Mensual (100 consultas)</option>
+            <option value="anual">Anual (1.200 consultas)</option>
+            <option value="beta">Beta</option>
+          </select></label>
+          <label>Referido por (teléfono)<br><input type="tel" id="nuevo-referido" placeholder="Opcional"></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="btn-guardar-cliente">Guardar cliente</button>
+          <button class="link" id="btn-cancelar-cliente">Cancelar</button>
+        </div>
+        <div id="msg-cliente"></div>
+      </div>
       <div class="filters">
         <input type="search" id="buscar-cliente" placeholder="Buscar por teléfono o nombre…">
         <select id="filtro-plan">
