@@ -56,7 +56,13 @@ async function cargarDatos() {
       const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
       const tablas = ['clientes', 'consultas', 'actuaciones', 'pagos', 'referidos'];
       for (const t of tablas) {
-        const { data, error } = await sb.from(t).select('*').order('fecha', { ascending: false }).limit(500).catch(() => ({ data: null, error: { message: 'sin fecha' } }));
+        let resQ;
+        try {
+          resQ = await sb.from(t).select('*').order('fecha', { ascending: false }).limit(500);
+        } catch (e2) {
+          resQ = { data: null, error: { message: 'sin fecha' } };
+        }
+        const { data, error } = resQ;
         if (error) {
           // Algunas tablas no tienen columna fecha; reintentar sin orden.
           const r2 = await sb.from(t).select('*').limit(500);
