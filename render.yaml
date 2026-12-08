@@ -1,0 +1,17 @@
+# Despliegue en Render (plan gratis), igual que la app de CEA.
+# En el panel de Render: New → Web Service → conectar el repo y elegir
+# este archivo, o crearlo a mano con estos mismos valores.
+# Las variables SUPABASE_URL y SUPABASE_ANON_KEY se ponen en
+# Environment → Environment Variables (nunca en el repo).
+services:
+  - type: web
+    name: crm-jurisconsulto
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false

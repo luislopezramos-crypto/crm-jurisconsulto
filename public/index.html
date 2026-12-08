@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Jurisconsulto</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="supabase-js.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CRM <span>Jurisconsulto</span></h1>
+      <p class="subtitle">Clientes, consultas, pagos y referidos — versión 1 (solo lectura)</p>
+    </div>
+    <nav>
+      <button data-view="tablero" class="active">Tablero</button>
+      <button data-view="clientes">Clientes</button>
+      <button data-view="consultas">Consultas</button>
+      <button data-view="pagos">Pagos</button>
+    </nav>
+  </header>
+
+  <div id="banner" class="banner" style="display:none"></div>
+
+  <main>
+    <section id="view-tablero" class="view active">
+      <h2>Tablero</h2>
+      <div id="tablero-error"></div>
+      <div class="cards" id="kpi-cards"></div>
+      <div class="panel">
+        <h3>Temas más preguntados</h3>
+        <div id="temas-top"></div>
+      </div>
+      <div class="panel">
+        <h3>Clientes por acabarse sus consultas</h3>
+        <div id="por-acabarse"></div>
+      </div>
+      <div class="panel">
+        <h3>Planes por vencer (próximos 30 días)</h3>
+        <div id="por-vencer"></div>
+      </div>
+    </section>
+
+    <section id="view-clientes" class="view">
+      <h2>Clientes</h2>
+      <div class="filters">
+        <input type="search" id="buscar-cliente" placeholder="Buscar por teléfono o nombre…">
+        <select id="filtro-plan">
+          <option value="">Todos los planes</option>
+          <option value="gratis">Gratis</option>
+          <option value="pack">Pack</option>
+          <option value="mensual">Mensual</option>
+          <option value="anual">Anual</option>
+          <option value="beta">Beta</option>
+        </select>
+      </div>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr><th>Teléfono</th><th>Nombre</th><th>Plan</th><th>Usadas</th><th>Restantes</th><th>Estado</th><th></th></tr>
+          </thead>
+          <tbody id="tabla-clientes"></tbody>
+        </table>
+      </div>
+      <div id="ficha-cliente"></div>
+    </section>
+
+    <section id="view-consultas" class="view">
+      <h2>Consultas</h2>
+      <div class="filters">
+        <select id="filtro-tema">
+          <option value="">Todos los temas</option>
+        </select>
+        <select id="filtro-entrega">
+          <option value="">Todas las entregas</option>
+          <option value="texto">Texto</option>
+          <option value="pdf">PDF</option>
+          <option value="docx">Documento (.docx)</option>
+        </select>
+        <select id="filtro-origen">
+          <option value="">Todos los orígenes</option>
+          <option value="normal">Normal</option>
+          <option value="beta">Beta</option>
+        </select>
+        <input type="date" id="filtro-desde" title="Desde">
+        <input type="date" id="filtro-hasta" title="Hasta">
+        <input type="search" id="buscar-consulta" placeholder="Buscar en la pregunta o por teléfono…">
+      </div>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Cliente</th><th>Pregunta</th><th>Tema</th><th>Entrega</th><th>Créditos</th><th>Origen</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="tabla-consultas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-pagos" class="view">
+      <h2>Pagos</h2>
+      <div class="cards" id="pagos-cards"></div>
+      <div class="panel">
+        <h3>Totales por plan</h3>
+        <div id="totales-plan"></div>
+      </div>
+      <div class="panel">
+        <h3>Pagos registrados</h3>
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Cliente</th><th>Plan</th><th>Precio</th><th>Consultas</th><th>Medio</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="tabla-pagos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Jurisconsulto — CRM v1 · Análisis = 1 consulta · Documento = 2 · Análisis + documento = 3 ·
+    Pack USD 19,99 · Mensual USD 99 · Anual USD 990 · 3 primeras gratis
+  </footer>
+
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
